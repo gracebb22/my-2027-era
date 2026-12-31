@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8e9ee">
+<title>My 2027 Era ♡</title>
+<style>
+:root{--bg:#fff9fa;--paper:#fff;--pink:#d98da9;--pink2:#f5dce5;--ink:#493d43;--muted:#8c7d84;--line:#f0e3e8;--green:#718b78;--shadow:0 8px 24px rgba(120,75,93,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:24px 18px 18px;background:linear-gradient(145deg,#f9e8ee,#fff7f8);border-bottom:1px solid var(--line)}
+.wrap{max-width:760px;margin:auto}.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-family:Georgia,serif;font-size:34px;font-weight:500;margin:7px 0 3px;color:#a95e7d}header p{margin:0;color:#806d76;font-size:13px}
+main{padding:16px 14px 96px;max-width:760px;margin:auto}.datebar{display:flex;justify-content:space-between;align-items:center;margin:5px 2px 14px;color:var(--muted);font-size:12px}
+nav{display:flex;gap:7px;overflow:auto;padding:2px 0 12px;scrollbar-width:none}nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;padding:9px 13px;border-radius:20px;color:var(--muted);font-size:12px}nav button.active{background:var(--pink);border-color:var(--pink);color:white}
+.panel{display:none}.panel.active{display:block}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:15px;margin:0 0 12px;box-shadow:var(--shadow)}
+h2{font:21px Georgia,serif;margin:0 0 10px;color:#a95e7d}h3{font-size:14px;margin:0 0 8px}.sub{font-size:12px;color:var(--muted);margin:-4px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{background:#fff7f9;border-radius:14px;padding:12px}.stat b{display:block;font:22px Georgia,serif;color:#a95e7d}.stat span{font-size:11px;color:var(--muted)}
+label{display:block;font-size:12px;color:var(--muted);margin:9px 0 4px}input,textarea,select{width:100%;border:1px solid var(--line);background:#fffafb;border-radius:10px;padding:10px;color:var(--ink);font:14px inherit;outline-color:var(--pink)}textarea{min-height:74px;resize:vertical}
+button,.btn{cursor:pointer}.action{border:0;background:var(--pink);color:white;padding:10px 14px;border-radius:11px;font-weight:600;font-size:13px}.light{background:#fff2f6;color:#a95e7d;border:1px solid var(--line)}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.item{display:flex;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item input[type=checkbox]{width:18px;height:18px;accent-color:var(--pink);flex:0 0 auto}.item span{flex:1;font-size:13px}.item.done span{text-decoration:line-through;color:#aa9ca3}.small{font-size:11px;color:var(--muted)}.progress{height:7px;background:#f4e8ed;border-radius:9px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:var(--pink);width:0}.barline{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+footer{position:fixed;bottom:0;left:0;right:0;background:rgba(255,249,250,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:3}.footin{width:min(100%,730px);display:flex;gap:8px}.footin button{flex:1}
+hr{border:0;border-top:1px solid var(--line);margin:13px 0}.notice{background:#fff7f0;border:1px solid #f1e4d7;border-radius:12px;padding:11px;font-size:12px;color:#806d5d}.pill{display:inline-block;background:#fbedf2;color:#a95e7d;border-radius:20px;padding:4px 8px;font-size:10px}
+@media(min-width:620px){main{padding-top:22px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">Grace's personal life dashboard</div><h1>My 2027 Era ♡</h1><p>A year of becoming — happier, healthier, more confident and independent.</p></div></header>
+<main>
+<div class="datebar"><span>YOUR LITTLE CORNER OF THE WORLD</span><span>01 JAN — 31 DEC 2027</span></div>
+<nav id="nav">
+<button class="active" data-tab="home">Home</button><button data-tab="planner">Planner</button><button data-tab="career">Career</button><button data-tab="goals">Goals</button><button data-tab="money">Money</button><button data-tab="wellbeing">Wellbeing</button><button data-tab="fun">My downtime</button><button data-tab="journal">Journal</button><button data-tab="backup">Backup</button>
+</nav>
+<section id="home" class="panel active">
+<div class="card"><h2>Hello, Grace ♡</h2><p class="sub">A gentle reminder: small steps count, too.</p><div class="grid"><div class="stat"><b id="goalCount">0</b><span>goals ticked off</span></div><div class="stat"><b id="savedTotal">£0</b><span>saved towards goals</span></div><div class="stat"><b id="habitCount">0</b><span>habits checked today</span></div><div class="stat"><b id="careerCount">0</b><span>career steps logged</span></div></div></div>
+<div class="card"><h2>Today's little plan</h2><p class="sub">Add a few priorities for today. Keep it realistic.</p><div id="todayList"></div><div class="row"><input id="todayInput" placeholder="Add a task…"><button class="action" onclick="addTask('today')">Add</button></div></div>
+<div class="card"><h2>Your 2027 intentions</h2><div class="item"><span>♡ Find a stable full-time role in a school</span></div><div class="item"><span>♡ Restart driving lessons and work towards passing</span></div><div class="item"><span>♡ Build a flexible savings habit</span></div><div class="item"><span>♡ Care for my health and create kind routines</span></div><div class="item"><span>♡ Make space for love, fun and new experiences</span></div></div>
+<div class="card"><h2>Coming up</h2><p class="sub">Use the planner tab to keep future plans in one place.</p><div id="upcoming" class="small">No plans added yet.</div></div>
+</section>
+<section id="planner" class="panel">
+<div class="card"><h2>My planner</h2><p class="sub">Monday-start planning. Add work shifts, appointments, visits and reminders.</p><label>Plan / event</label><input id="eventName" placeholder="e.g. School shift, driving lesson"><div class="row"><div><label>Date</label><input id="eventDate" type="date"></div><div><label>Time (optional)</label><input id="eventTime" type="time"></div></div><label>Notes</label><input id="eventNote" placeholder="Location or anything to remember"><button class="action" onclick="addEvent()">Add to planner</button><hr><h3>Upcoming plans</h3><div id="eventList"></div></div>
+<div class="card"><h2>Weekly reset</h2><p class="sub">A calm check-in at the start of each week.</p><textarea data-save="weeklyReset" placeholder="What matters this week? What do I need to prepare?"></textarea></div>
+</section>
+<section id="career" class="panel">
+<div class="card"><h2>Career HQ ♡</h2><p class="sub">Your long-term dream: a stable, full-time role supporting children in a school.</p><div class="notice">Graduated in December 2026 — a brilliant milestone. Keep your certificates and key documents somewhere secure, too.</div><label>School / employer</label><input id="jobSchool" placeholder="School name"><label>Role / opportunity</label><input id="jobRole" placeholder="e.g. Teaching assistant"><label>Status</label><select id="jobStatus"><option>Interested</option><option>Preparing application</option><option>Applied</option><option>Interview</option><option>Offer</option><option>Not proceeding</option></select><label>Next step / notes</label><input id="jobNote" placeholder="e.g. Tailor CV, follow up"><button class="action" onclick="addJob()">Save opportunity</button><hr><div id="jobList"></div></div>
+<div class="card"><h2>Career steps</h2><div id="careerTasks"></div></div>
+</section>
+<section id="goals" class="panel">
+<div class="card"><h2>My 2027 goals</h2><p class="sub">Break big dreams into steps you can actually take.</p><div id="goalList"></div><label>Add a personal goal</label><div class="row"><input id="goalInput" placeholder="A goal I want to work towards"><button class="action" onclick="addGoal()">Add</button></div></div>
+<div class="card"><h2>Driving journey 🚗</h2><p class="sub">Your progress, one step at a time.</p><div id="driveList"></div><div class="progress"><i id="driveProgress"></i></div><span id="driveText" class="small"></span></div>
+<div class="card"><h2>Ireland visit fund ♡</h2><p class="sub">A private savings goal for a future visit when the time feels right.</p><label>Target amount (£)</label><input type="number" min="0" id="irelandTarget" placeholder="Set a target"><label>Saved so far (£)</label><input type="number" min="0" id="irelandSaved" placeholder="0"><button class="action" onclick="saveIreland()">Update travel fund</button><div class="progress"><i id="irelandProgress"></i></div><div id="irelandText" class="small"></div></div>
+</section>
+<section id="money" class="panel">
+<div class="card"><h2>My money</h2><p class="sub">Because agency income can vary, plan around money received rather than assuming a fixed monthly wage.</p><label>Income received (£)</label><input type="number" id="income" min="0" placeholder="Amount received"><label>Source / date</label><input id="incomeNote" placeholder="Agency pay, date"><button class="action" onclick="addIncome()">Log income</button><hr><div id="incomeList"></div><div class="grid"><div class="stat"><b id="incomeTotal">£0</b><span>income logged</span></div><div class="stat"><b id="expenseTotal">£0</b><span>spending logged</span></div></div></div>
+<div class="card"><h2>Spending log</h2><label>What did you spend on?</label><input id="expenseName" placeholder="e.g. Food, travel"><label>Amount (£)</label><input type="number" min="0" id="expenseAmount" placeholder="0.00"><button class="action" onclick="addExpense()">Log spending</button><hr><div id="expenseList"></div></div>
+<div class="card"><h2>Savings pots</h2><p class="sub">Give each goal its own little pot. Add contributions as you go.</p><div id="pots"></div><label>New pot name</label><input id="potName" placeholder="e.g. Driving lessons"><label>Contribution (£)</label><input type="number" min="0" id="potAmount" placeholder="0"><button class="action" onclick="addPot()">Add / contribute</button></div>
+</section>
+<section id="wellbeing" class="panel">
+<div class="card"><h2>My daily care ♡</h2><p class="sub">Gentle habits, not perfection. Tick what feels achievable today.</p><div id="habitList"></div><div class="barline"><span>Today's check-in</span><b id="habitProgressText">0 / 0</b></div><div class="progress"><i id="habitProgress"></i></div><button class="action light" onclick="resetHabits()">Reset today's ticks</button></div>
+<div class="card"><h2>Skincare & shower routine</h2><h3>Morning skincare</h3><textarea data-save="skinMorning" placeholder="e.g. Cleanse, moisturiser, SPF…"></textarea><h3 style="margin-top:12px">Evening skincare</h3><textarea data-save="skinEvening" placeholder="e.g. Remove makeup, cleanse, moisturise…"></textarea><h3 style="margin-top:12px">Shower / body care</h3><textarea data-save="showerRoutine" placeholder="Your shower and body-care routine…"></textarea></div>
+<div class="card"><h2>Food & movement</h2><label>Meals / food notes</label><textarea data-save="foodNotes" placeholder="Meal ideas, what I ate, shopping reminders…"></textarea><label>Movement / exercise notes</label><textarea data-save="movementNotes" placeholder="Sit-ups, walking, stretching, rest days…"></textarea><div class="notice">Choose sustainable food and movement habits. Your body deserves care, not punishment.</div></div>
+<div class="card"><h2>Sleep & mood check-in</h2><div class="row"><div><label>Bedtime</label><input type="time" data-save="bedtime"></div><div><label>Wake-up</label><input type="time" data-save="wakeTime"></div></div><label>How am I feeling?</label><select data-save="mood"><option value="">Choose a mood</option><option>😊 Good</option><option>🙂 Okay</option><option>😐 Mixed</option><option>😔 Low</option><option>😴 Tired</option><option>😰 Anxious</option></select><label>Anything I want to note</label><textarea data-save="wellbeingNote" placeholder="A gentle note to myself…"></textarea><p class="small">Medication changes should always be discussed with your prescriber. This tracker is not a medication plan.</p></div>
+</section>
+<section id="fun" class="panel">
+<div class="card"><h2>My downtime 🎧</h2><p class="sub">Your life is allowed to be fun, too.</p><label>Series watchlist</label><textarea data-save="series" placeholder="Shows to watch, current episodes, favourites…"></textarea><label>Gaming list</label><textarea data-save="gaming" placeholder="Games I'm playing / want to try…"></textarea><label>Music & playlists</label><textarea data-save="music" placeholder="Favourite artists, playlists, songs…"></textarea><label>Bucket list / experiences</label><textarea data-save="bucket" placeholder="Things I want to do in 2027…"></textarea></div>
+</section>
+<section id="journal" class="panel">
+<div class="card"><h2>A little space for me ♡</h2><p class="sub">Private reflections. Write as much or as little as you like.</p><label>Date</label><input type="date" id="journalDate"><label>Today, I'm feeling…</label><textarea id="journalMood" placeholder="Put it into words…"></textarea><label>Something I'm grateful for</label><textarea id="journalGratitude" placeholder="Even something tiny counts…"></textarea><label>One thing I'm proud of</label><textarea id="journalProud" placeholder="A win, big or small…"></textarea><button class="action" onclick="saveJournal()">Save entry</button><hr><div id="journalList"></div></div>
+</section>
+<section id="backup" class="panel">
+<div class="card"><h2>Saving & backup</h2><p class="sub">Your entries are saved in this browser on this device.</p><div class="notice"><b>Important:</b> browser storage is not cloud sync. Clearing website data, changing browsers or replacing your phone can remove locally saved information. Export a backup regularly and keep it somewhere safe.</div><p class="small">Last saved: <span id="lastSaved">Not yet</span></p><button class="action" onclick="exportData()">Download backup (.json)</button> <button class="action light" onclick="document.getElementById('importFile').click()">Restore backup</button><input id="importFile" type="file" accept=".json,application/json" style="display:none" onchange="importData(event)"><hr><button class="action light" onclick="window.print()">Print / save as PDF</button><p class="small">For privacy, avoid storing highly sensitive information here. Keep a separate copy of your backup.</p></div>
+</section>
+</main>
+<footer><div class="footin"><button class="action light" onclick="showTab('home')">♡ Home</button><button class="action light" onclick="showTab('planner')">Calendar</button><button class="action light" onclick="showTab('wellbeing')">Wellbeing</button><button class="action light" onclick="showTab('backup')">Backup</button></div></footer>
+<script>
+const KEY='my2027era-v1';
+let data={tasks:[],events:[],jobs:[],goals:[
+{text:'Find a stable full-time job in a school',done:false},
+{text:'Restart driving lessons',done:false},
+{text:'Pass my driving test',done:false},
+{text:'Build savings for driving and future travel',done:false},
+{text:'Create a healthy, sustainable routine',done:false}],income:[],expenses:[],pots:[{name:'Driving lessons',amount:0},{name:'Ireland visit',amount:0}],journal:[],texts:{},habits:{},drive:[false,false,false,false,false]};
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x)data={...data,...x}}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));const el=document.getElementById('lastSaved');if(el)el.textContent=new Date().toLocaleString();refresh()}
+function money(n){return '£'+Number(n||0).toFixed(2)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showTab(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function addTask(){let v=document.getElementById('todayInput').value.trim();if(!v)return;data.tasks.push({text:v,done:false});document.getElementById('todayInput').value='';save()}
+function addEvent(){let name=eventName.value.trim();if(!name||!eventDate.value)return;data.events.push({name,date:eventDate.value,time:eventTime.value,note:eventNote.value});eventName.value=eventNote.value='';save()}
+function addJob(){if(!jobSchool.value.trim()&&!jobRole.value.trim())return;data.jobs.push({school:jobSchool.value,role:jobRole.value,status:jobStatus.value,note:jobNote.value});jobSchool.value=jobRole.value=jobNote.value='';save()}
+function addGoal(){let v=goalInput.value.trim();if(!v)return;data.goals.push({text:v,done:false});goalInput.value='';save()}
+function addIncome(){let n=Number(income.value);if(n<=0)return;data.income.push({amount:n,note:incomeNote.value,date:new Date().toISOString().slice(0,10)});income.value=incomeNote.value='';save()}
+function addExpense(){let n=Number(expenseAmount.value);if(n<=0||!expenseName.value.trim())return;data.expenses.push({amount:n,name:expenseName.value,date:new Date().toISOString().slice(0,10)});expenseAmount.value=expenseName.value='';save()}
+function addPot(){let name=potName.value.trim(),n=Number(potAmount.value);if(!name||n<0)return;let p=data.pots.find(x=>x.name.toLowerCase()===name.toLowerCase());if(p)p.amount+=n;else data.pots.push({name,amount:n});potName.value=potAmount.value='';save()}
+function saveIreland(){let t=Number(irelandTarget.value),s=Number(irelandSaved.value);data.ireland={target:t,saved:s};save()}
+function saveJournal(){data.journal.unshift({date:journalDate.value||new Date().toISOString().slice(0,10),mood:journalMood.value,gratitude:journalGratitude.value,proud:journalProud.value});journalMood.value=journalGratitude.value=journalProud.value='';save()}
+function toggle(arr,i){arr[i].done=!arr[i].done;save()}
+function resetHabits(){data.habits={};save()}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-2027-era-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x||typeof x!=='object')throw 0;data={...data,...x};save();alert('Backup restored.')}catch(err){alert('That file could not be read as a dashboard backup.')}};r.readAsText(f);e.target.value=''}
+function refresh(){
+todayList.innerHTML=data.tasks.length?data.tasks.map((x,i)=>`<div class="item ${x.done?'done':''}"><input type="checkbox" ${x.done?'checked':''} onchange="toggle(data.tasks,${i})"><span>${esc(x.text)}</span><button class="light" onclick="data.tasks.splice(${i},1);save()">×</button></div>`).join(''):'<p class="small">Nothing added yet — that's okay.</p>';
+eventList.innerHTML=data.events.slice().sort((a,b)=>a.date.localeCompare(b.date)).map((x,i)=>`<div class="item"><span><b>${esc(x.name)}</b><br><small>${esc(x.date)} ${esc(x.time||'')} · ${esc(x.note||'')}</small></span><button class="light" onclick="data.events.splice(${i},1);save()">×</button></div>`).join('')||'<p class="small">No events added yet.</p>';
+upcoming.innerHTML=data.events.slice().sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3).map(x=>`${esc(x.date)} · ${esc(x.name)}`).join('<br>')||'No plans added yet.';
+jobList.innerHTML=data.jobs.map((x,i)=>`<div class="item"><span><b>${esc(x.role||'Opportunity')}</b> — ${esc(x.school)}<br><small>${esc(x.status)} · ${esc(x.note)}</small></span><button class="light" onclick="data.jobs.splice(${i},1);save()">×</button></div>`).join('')||'<p class="small">Your school opportunities will appear here.</p>';
+careerTasks.innerHTML=['Update CV and references','Prepare a supporting statement','Look for suitable school vacancies','Prepare interview examples','Keep qualification documents together'].map((x,i)=>`<div class="item"><input type="checkbox" ${data.career?.[i]?'checked':''} onchange="data.career=data.career||[];data.career[${i}]=this.checked;save()"><span>${x}</span></div>`).join('');
+goalList.innerHTML=data.goals.map((x,i)=>`<div class="item ${x.done?'done':''}"><input type="checkbox" ${x.done?'checked':''} onchange="toggle(data.goals,${i})"><span>${esc(x.text)}</span><button class="light" onclick="data.goals.splice(${i},1);save()">×</button></div>`).join('');
+driveList.innerHTML=['Research / book lessons','Restart driving lessons','Build confidence and practise','Prepare for practical test','Pass my driving test!'].map((x,i)=>`<div class="item ${data.drive[i]?'done':''}"><input type="checkbox" ${data.drive[i]?'checked':''} onchange="data.drive[${i}]=this.checked;save()"><span>${x}</span></div>`).join('');
+let dc=data.drive.filter(Boolean).length;driveProgress.style.width=(dc/5*100)+'%';driveText.textContent=dc+' of 5 driving milestones completed';
+let ir=data.ireland||{target:0,saved:0};irelandTarget.value=ir.target||'';irelandSaved.value=ir.saved||'';irelandProgress.style.width=(ir.target?Math.min(100,ir.saved/ir.target*100):0)+'%';irelandText.textContent=ir.target?money(ir.saved)+' of '+money(ir.target)+' saved':'Set a target when you're ready.';
+incomeList.innerHTML=data.income.map(x=>`<div class="item"><span>${money(x.amount)} · ${esc(x.note)} <small>${esc(x.date)}</small></span></div>`).join('')||'<p class="small">No income entries yet.</p>';
+expenseList.innerHTML=data.expenses.map(x=>`<div class="item"><span>${esc(x.name)} · ${money(x.amount)} <small>${esc(x.date)}</small></span></div>`).join('')||'<p class="small">No spending entries yet.</p>';
+pots.innerHTML=data.pots.map(x=>`<div class="item"><span>${esc(x.name)}</span><b>${money(x.amount)}</b></div>`).join('');
+let habitNames=['Morning skincare','Evening skincare','Shower / body care','Eat regular nourishing meals','A little movement','Wind-down time'];habitList.innerHTML=habitNames.map((x,i)=>`<div class="item"><input type="checkbox" ${data.habits[i]?'checked':''} onchange="data.habits[${i}]=this.checked;save()"><span>${x}</span></div>`).join('');
+let hc=Object.values(data.habits).filter(Boolean).length;habitCount.textContent=hc;habitProgressText.textContent=hc+' / '+habitNames.length;habitProgress.style.width=(hc/habitNames.length*100)+'%';
+journalList.innerHTML=data.journal.map(x=>`<div class="item"><span><b>${esc(x.date)}</b><br>${esc(x.mood)}<br><small>${esc(x.gratitude)} ${esc(x.proud)}</small></span></div>`).join('')||'<p class="small">Your saved reflections will appear here.</p>';
+goalCount.textContent=data.goals.filter(x=>x.done).length;savedTotal.textContent=money(data.pots.reduce((s,x)=>s+x.amount,0));careerCount.textContent=data.jobs.length;incomeTotal.textContent=money(data.income.reduce((s,x)=>s+x.amount,0));expenseTotal.textContent=money(data.expenses.reduce((s,x)=>s+x.amount,0));
+}
+load();
+document.querySelectorAll('[data-save]').forEach(el=>{let k=el.dataset.save;el.value=data.texts[k]||'';el.addEventListener('input',()=>{data.texts[k]=el.value;save()})});
+journalDate.value=new Date().toISOString().slice(0,10);
+refresh();
+</script>
+</body></html>
